@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #080810;
+  --neon-green: #00ffaa;
+  --hot-pink: #ff2d78;
+  --electric-blue: #00b4ff;
+  --foreground: #e0e0e0;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-neon-green: var(--neon-green);
+  --color-hot-pink: var(--hot-pink);
+  --color-electric-blue: var(--electric-blue);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-orbitron);
+  --font-mono: var(--font-share-tech-mono);
+  --font-body: var(--font-rajdhani);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--foreground);
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Glitch / chromatic aberration ───────────────────────── */
+@keyframes glitch {
+  0%, 88%, 100% {
+    text-shadow: none;
+    transform: translate(0);
+  }
+  89% {
+    text-shadow: -4px 0 var(--hot-pink), 4px 0 var(--electric-blue);
+    transform: translate(-2px, 0);
+  }
+  90% {
+    text-shadow: 4px 0 var(--hot-pink), -4px 0 var(--electric-blue);
+    transform: translate(2px, 0);
+  }
+  91% {
+    text-shadow: -3px 0 var(--hot-pink), 3px 0 var(--electric-blue);
+    transform: translate(-1px, 1px);
+  }
+  92% {
+    text-shadow: 3px 0 var(--hot-pink), -3px 0 var(--electric-blue);
+    transform: translate(1px, -1px);
+  }
+  93% {
+    text-shadow: -4px 0 var(--hot-pink), 4px 0 var(--electric-blue);
+    transform: translate(-2px, 0);
+  }
+  94% {
+    text-shadow: none;
+    transform: translate(0);
+  }
+}
+
+.glitch-name {
+  animation: glitch 4s ease-in-out infinite;
+}
+
+/* ── Blinking status dot ─────────────────────────────────── */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 99% { opacity: 0; }
+}
+
+.blink-dot {
+  animation: blink 1s step-end infinite;
+}
+
+/* ── Back-to-top glow pulse ──────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0  6px 1px rgba(0, 255, 170, 0.25),
+      0 0 14px 2px rgba(0, 255, 170, 0.10);
+  }
+  50% {
+    box-shadow:
+      0 0 12px 3px rgba(0, 255, 170, 0.60),
+      0 0 28px 6px rgba(0, 255, 170, 0.30);
+  }
+}
+
+.glow-pulse {
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+
+/* ── Scan-line sweep (hover) ─────────────────────────────── */
+@keyframes scan-sweep {
+  0%   { top: -100%; }
+  100% { top: 200%;  }
+}
+
+.scan-sweep {
+  animation: scan-sweep 0.55s linear forwards;
+}
+
+/* ── Progress bar fill ───────────────────────────────────── */
+@keyframes progress-fill {
+  from { width: 0; }
+  to   { width: 67%; }
+}
+
+.progress-bar-fill {
+  width: 0;
+  animation: progress-fill 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
+}
